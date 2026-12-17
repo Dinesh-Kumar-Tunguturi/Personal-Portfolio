@@ -1,0 +1,22 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules
+dist
+dist-ssr
+*.local
+
+# Build / tooling
+*.tsbuildinfo
+.agents
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Replica verification cache
+.replica/

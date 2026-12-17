@@ -1,0 +1,254 @@
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/instrument-sans/400.css';
+@import '@fontsource/instrument-sans/500.css';
+@import '@fontsource/instrument-sans/600.css';
+@import '@fontsource-variable/bricolage-grotesque';
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'IBMPlexMono-Medium';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+}
+
+:root {
+  --font-display: 'Bricolage Grotesque Variable', 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-art-db: var(--font-display);
+  --font-art-m: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-art-r: var(--font-display);
+  --font-ibm-plex: 'IBMPlexMono-Medium', 'IBM Plex Mono', monospace;
+  --aspect: 56.25%;
+  --aspectMobile: 56.25%;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-dark: #111111;
+  --color-grey-8: #f0f0ee;
+  --color-grey-40: #999999;
+  --color-border-light: rgba(0, 0, 0, 0.08);
+  --color-border-dark: rgba(255, 255, 255, 0.16);
+  --color-border-e0: #e0e0e0;
+  --color-energy: #00a1ff;
+  --color-connectivity: #ff6824;
+  --color-infrastructure: #00ecc5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-feature-settings: 'kern' off;
+  font-kerning: none;
+  min-height: 100dvh;
+  overflow-x: clip;
+  overflow-y: hidden visible;
+  overscroll-behavior: none;
+  text-rendering: optimizeLegibility;
+  width: 100%;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  /* Mobile: keep rem near 10px so type stays readable */
+  font-size: clamp(9px, 2.5445292621vw, 10.5px);
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 576px) {
+  html {
+    /* Tablet→desktop: floor at 9px so 576–1200px doesn’t collapse type */
+    font-size: clamp(9px, 0.6944444444vw, 10px);
+  }
+}
+
+@media (min-width: 1920px) {
+  html {
+    font-size: 0.5208333333vw;
+  }
+}
+
+html.hidden {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: var(--font-art-m);
+  font-size: 1.7rem;
+  line-height: 2.108rem;
+  font-weight: 400;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+main {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  color: #000000;
+}
+
+main:focus {
+  outline: none;
+}
+
+button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+
+@media (max-width: 575.98px) {
+  .break-desktop {
+    display: none;
+  }
+}
+
+.wrapper {
+  margin: 0 auto;
+  max-width: calc(100% - 2rem);
+  width: 100%;
+}
+
+.art-db {
+  font-family: var(--font-art-db);
+  font-weight: 500;
+}
+
+.art-m {
+  font-family: var(--font-art-m);
+  font-weight: 400;
+}
+
+.art-r {
+  font-family: var(--font-art-r);
+  font-weight: 400;
+}
+
+.ibm-plex {
+  font-family: var(--font-ibm-plex);
+  font-weight: 400;
+}
+
+.upper {
+  text-transform: uppercase;
+}
+
+.white {
+  color: #ffffff;
+}
+
+.black {
+  color: #000000;
+}
+
+.grey-40 {
+  color: #999999;
+}
+
+.o4 {
+  opacity: 0.4;
+}
+
+.o5 {
+  opacity: 0.5;
+}
+
+.o6 {
+  opacity: 0.6;
+}
+
+.o7 {
+  opacity: 0.7;
+}
+
+.bg-white {
+  background-color: #ffffff;
+}
+
+.bg-grey-8 {
+  background-color: #f0f0ee;
+}
+
+.bg-motive-black {
+  background-color: #111111;
+}
+
+/* Aspect ratio helper matching reference .mw pattern */
+.mw {
+  display: block;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.mw::before {
+  content: '';
+  display: block;
+  padding-bottom: var(--aspectMobile, var(--aspect, 56.25%));
+}
+
+@media (min-width: 576px) {
+  .mw::before {
+    padding-bottom: var(--aspect, 56.25%);
+  }
+}
+
+.mw > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dashed grid background patterns */
+.grid-bg-dark {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='33'%3E%3Cpath fill='none' stroke='rgba(255, 255, 255, 0.04)' stroke-dasharray='4 4' d='M0 .5h32M.5 0v33'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 3.2rem 3.3rem;
+}
+
+.grid-bg-light {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='33'%3E%3Cpath fill='none' stroke='rgba(0, 0, 0, 0.06)' stroke-dasharray='4 4' d='M0 .5h32M.5 0v33'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 3.2rem 3.3rem;
+}
