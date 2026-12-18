@@ -2,7 +2,48 @@ import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FOOTER_DATA } from '../../data/navigation';
+import { Icon3D, type Icon3DName } from '../common/Icon3D';
 import { MotiveWordmarkSvg } from '../common/MotiveLogo';
+
+const FOOTER_CONTACTS: {
+  label: string;
+  value: string;
+  href: string;
+  icon: Icon3DName;
+  accent: string;
+  external?: boolean;
+}[] = [
+  {
+    label: FOOTER_DATA.emailLabel,
+    value: FOOTER_DATA.emailAddress,
+    href: `mailto:${FOOTER_DATA.emailAddress}`,
+    icon: 'email',
+    accent: '#ff6824',
+  },
+  {
+    label: FOOTER_DATA.phoneLabel,
+    value: FOOTER_DATA.phoneNumber,
+    href: `tel:${FOOTER_DATA.phoneNumber}`,
+    icon: 'phone',
+    accent: '#00a1ff',
+  },
+  {
+    label: 'LINKEDIN',
+    value: 'LinkedIn profile',
+    href: FOOTER_DATA.linkedinUrl,
+    icon: 'linkedin',
+    accent: '#4db3ff',
+    external: true,
+  },
+  {
+    label: 'GITHUB',
+    value: 'GitHub profile',
+    href: FOOTER_DATA.githubUrl,
+    icon: 'github',
+    accent: '#ffffff',
+    external: true,
+  },
+];
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -116,6 +157,25 @@ export function Footer({ headerWordmarkRef }: FooterProps) {
         <div className="footer__logo-heading">
           <MotiveWordmarkSvg svgRef={footerWordmarkRef} />
         </div>
+
+        <nav className="footer__connect" aria-label="Contact and social links">
+          {FOOTER_CONTACTS.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              className="footer__card"
+              {...(item.external
+                ? { target: '_blank', rel: 'noopener noreferrer' }
+                : {})}
+            >
+              <Icon3D name={item.icon} accent={item.accent} size="sm" theme="dark" />
+              <span className="footer__card__body">
+                <span className="footer__card__label ibm-plex upper">{item.label}</span>
+                <span className="footer__card__value art-m">{item.value}</span>
+              </span>
+            </a>
+          ))}
+        </nav>
 
         <div className="footer__bottom grey-40 art-m">
           <p className="footer__copy">{FOOTER_DATA.copyright}</p>

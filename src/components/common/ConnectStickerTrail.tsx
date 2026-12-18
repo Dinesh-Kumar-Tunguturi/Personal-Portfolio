@@ -37,6 +37,7 @@ export function ConnectStickerTrail({ children, className = '' }: ConnectSticker
       const el = document.createElement('span');
       const variant = STICKER_VARIANTS[index % STICKER_VARIANTS.length];
       el.className = `connect-trail__sticker connect-trail__sticker--${variant}`;
+      el.dataset.trail = '1';
       el.textContent = 'CONNECT';
       el.setAttribute('aria-hidden', 'true');
       root.appendChild(el);
@@ -135,7 +136,7 @@ export function ConnectStickerTrail({ children, className = '' }: ConnectSticker
       root.removeEventListener('pointerleave', onLeave);
       window.removeEventListener('resize', onResize);
       live.forEach((tl) => tl.kill());
-      root.querySelectorAll('.connect-trail__sticker').forEach((node) => node.remove());
+      root.querySelectorAll('.connect-trail__sticker[data-trail="1"]').forEach((node) => node.remove());
     };
   }, []);
 
